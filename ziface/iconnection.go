@@ -1,0 +1,31 @@
+package ziface
+
+import "net"
+
+type IConnection interface {
+	// 启动链接 让当前的链接准备开始工作
+	Start()
+
+	// 停止链接 结束当前链接的工作
+	Stop()
+
+	// 获取当前链接的绑定 socket conn
+	GetTCPConnection() *net.TCPConn
+
+	// 获取当前链接模块的链接 ID
+	GetConnID() uint32
+
+	// 获取远程客户端的 TCP 状态、IP、Port
+	RemoteAddr() net.Addr
+
+	// 发送数据，将数据发送给远程的客户端
+	SendMsg(msgId uint32, data []byte) error
+
+	SetProperty(key string, value any)
+
+	GetProperty(key string) (any, error)
+
+	RemoveProperty(key string)
+}
+
+type HandleFunc func(*net.TCPConn, []byte, int) error
